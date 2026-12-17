@@ -1458,7 +1458,7 @@ Type 'help' to see available options displayed in the console.`;
 			KatApps.Utils.setSessionItem(this.options, cachingKey, options.inputs);
 		}
 
-		await this.options.delegates.katAppNavigate?.(navigationId);
+		await this.options.delegates.katAppNavigate?.(navigationId, undefined, options?.target);
 	}
 
 	public async calculateAsync(

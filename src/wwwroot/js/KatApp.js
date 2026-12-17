@@ -1080,7 +1080,7 @@ Type 'help' to see available options displayed in the console.`;
                     : "navigationInputs:" + navigationId.split("?")[0];
             KatApps.Utils.setSessionItem(this.options, cachingKey, options.inputs);
         }
-        await this.options.delegates.katAppNavigate?.(navigationId);
+        await this.options.delegates.katAppNavigate?.(navigationId, undefined, options?.target);
     }
     async calculateAsync(customInputs, processResults = true, calcEngines, allowLogging = true) {
         const isConfigureUICalculation = customInputs?._iConfigureUI === "1";
@@ -5025,14 +5025,16 @@ var KatApps;
                 const navigationId = scope.view;
                 const navigate = async function (e) {
                     e.preventDefault();
+                    const target = e.currentTarget;
+                    if (!(target instanceof HTMLElement))
+                        return false;
                     if (scope.clearDirty ?? false) {
                         application.state.isDirty = false;
                     }
                     if (scope.confirm != undefined) {
-                        const confirmResponse = await application.showModalAsync(scope.confirm, e.currentTarget);
-                        if (!confirmResponse.confirmed) {
+                        const confirmResponse = await application.showModalAsync(scope.confirm, target);
+                        if (!confirmResponse.confirmed)
                             return false;
-                        }
                     }
                     const inputs = scope.inputs ?? (scope.ceInputs != undefined ? {} : undefined);
                     if (scope.ceInputs != undefined) {
@@ -5046,7 +5048,7 @@ var KatApps;
                             }
                         }
                     }
-                    await application.navigateAsync(navigationId, { inputs: inputs, persistInputs: scope.persistInputs ?? false });
+                    await application.navigateAsync(navigationId, { inputs: inputs, persistInputs: scope.persistInputs ?? false, target });
                     return false;
                 };
                 if (ctx.el.tagName == "A") {

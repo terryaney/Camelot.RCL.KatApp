@@ -34,17 +34,18 @@
 
 				const navigate = async function (e: Event) {
 					e.preventDefault();
+					const target = e.currentTarget;
+
+					if (!(target instanceof HTMLElement)) return false;
 
 					if (scope.clearDirty ?? false) {
 						application.state.isDirty = false;
 					}
 				
 					if (scope.confirm != undefined) {
-						const confirmResponse = await application.showModalAsync(scope.confirm, e.currentTarget as HTMLElement);
+						const confirmResponse = await application.showModalAsync(scope.confirm, target);
 
-						if (!confirmResponse.confirmed) {
-							return false;
-						}
+						if (!confirmResponse.confirmed) return false;
 					}
 
 					const inputs = scope.inputs ?? (scope.ceInputs != undefined ? {} : undefined);
@@ -64,7 +65,7 @@
 						}
 					}
 
-					await application.navigateAsync(navigationId, { inputs: inputs, persistInputs: scope.persistInputs ?? false });
+					await application.navigateAsync(navigationId, { inputs: inputs, persistInputs: scope.persistInputs ?? false, target });
 
 					return false;
 				};

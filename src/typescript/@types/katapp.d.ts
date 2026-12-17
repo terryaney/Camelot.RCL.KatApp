@@ -1087,6 +1087,7 @@ interface IExceptionDetail {
 interface INavigationOptions {
     inputs?: ICalculationInputs;
     persistInputs?: boolean;
+    target?: HTMLElement;
 }
 interface ILastCalculation {
     inputs: ICalculationInputs;
