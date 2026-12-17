@@ -55,7 +55,7 @@ interface IKatAppDelegates {
 	getSessionItem<T = string>(key: string, oneTimeUse?: boolean): T | undefined;
 	removeSessionItem(key: string): void;
 
-	katAppNavigate?: (id: string, props?: IModalOptions, el?: HTMLElement) => void;
+	katAppNavigate?: (id: string, props?: IModalOptions, el?: HTMLElement) => void | Promise<void>;
 	resolveViewAsync?: (view: string, application: IKatApp) => Promise<IKamlViewResolution>;
 	getKamlResourceAsync?: (request: IKamlResourceRequest, application: IKatApp) => Promise<string | undefined>;
 }
